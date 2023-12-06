@@ -72,7 +72,7 @@ allowed_external_types = [
 name = "webpki"
 
 [features]
-default = ["std", "ring"]
+default = ["ring"]
 alloc = ["ring?/alloc", "pki-types/alloc"]
 aws_lc_rs = ["dep:aws-lc-rs"]
 ring = ["dep:ring"]
@@ -81,8 +81,14 @@ std = ["alloc", "pki-types/std"]
 [dependencies]
 aws-lc-rs = { version = "1.0.0", optional = true }
 pki-types = { package = "rustls-pki-types", version = "1", default-features = false }
-ring = { version = "0.17", default-features = false, optional = true }
 untrusted = "0.9"
+
+[dependencies.ring]
+git = "https://github.com/Pencil-Yao/ring"
+branch = "231205-smx"
+default-features = false
+features = ["alloc"]
+optional = true
 
 [dev-dependencies]
 base64 = "0.21"

@@ -250,6 +250,12 @@ impl<'a> FromDer<'a> for SubjectPublicKeyInfo<'a> {
     const TYPE_ID: DerTypeId = DerTypeId::SubjectPublicKeyInfo;
 }
 
+pub(crate) fn output_pubkey<'a>(input: &mut untrusted::Reader<'a>) -> Result<&'a [u8], Error> {
+    Ok(SubjectPublicKeyInfo::from_der(input)?
+        .key_value
+        .as_slice_less_safe())
+}
+
 /// Encodings of the PKIX AlgorithmIdentifier type.
 ///
 /// This module contains a set of common values, and exists to keep the
@@ -267,6 +273,10 @@ pub mod alg_id {
     pub const ECDSA_P384: AlgorithmIdentifier =
         AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-p384.der"));
 
+    /// AlgorithmIdentifier for `id-ecPublicKey` with named curve `sm2p256`.
+    pub const ECDSA_SM2P256: AlgorithmIdentifier =
+        AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm2p256.der"));
+
     /// AlgorithmIdentifier for `ecdsa-with-SHA256`.
     pub const ECDSA_SHA256: AlgorithmIdentifier =
         AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sha256.der"));
@@ -274,6 +284,10 @@ pub mod alg_id {
     /// AlgorithmIdentifier for `ecdsa-with-SHA384`.
     pub const ECDSA_SHA384: AlgorithmIdentifier =
         AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sha384.der"));
+
+    /// AlgorithmIdentifier for `ecdsa-with-SM3`.
+    pub const ECDSA_SM3: AlgorithmIdentifier =
+        AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm3.der"));
 
     /// AlgorithmIdentifier for `rsaEncryption`.
     pub const RSA_ENCRYPTION: AlgorithmIdentifier =
@@ -318,4 +332,24 @@ pub mod alg_id {
     /// AlgorithmIdentifier for `ED25519`.
     pub const ED25519: AlgorithmIdentifier =
         AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ed25519.der"));
+
+    #[test]
+    fn print_asn1() {
+        assert_eq!(
+            ECDSA_P256.as_ref(),
+            &[6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206, 61, 3, 1, 7]
+        );
+        assert_eq!(
+            ECDSA_SHA256.as_ref(),
+            &[6, 8, 42, 134, 72, 206, 61, 4, 3, 2]
+        );
+        assert_eq!(
+            ECDSA_SM3.as_ref(),
+            &[6, 8, 42, 129, 28, 207, 85, 1, 131, 117]
+        );
+        assert_eq!(
+            ECDSA_SM2P256.as_ref(),
+            &[6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45]
+        );
+    }
 }

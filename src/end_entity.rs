@@ -20,6 +20,7 @@ use pki_types::{
 
 use crate::crl::RevocationOptions;
 use crate::error::Error;
+use crate::signed_data::output_pubkey;
 use crate::subject_name::{verify_dns_names, verify_ip_address_names, NameIterator};
 use crate::verify_cert::{self, KeyUsage, VerifiedPath};
 use crate::{cert, signed_data};
@@ -170,6 +171,11 @@ impl<'a> EndEntityCert<'a> {
             untrusted::Input::from(msg),
             untrusted::Input::from(signature),
         )
+    }
+
+    /// get public key
+    pub fn get_public_key(&self) -> Result<&[u8], Error> {
+        output_pubkey(&mut untrusted::Reader::new(self.inner.spki))
     }
 }
 

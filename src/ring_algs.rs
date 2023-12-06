@@ -74,6 +74,13 @@ pub static ECDSA_P384_SHA384: &dyn SignatureVerificationAlgorithm = &RingAlgorit
     verification_alg: &signature::ECDSA_P384_SHA384_ASN1,
 };
 
+/// ECDSA signatures using the SM2-P-256 curve and SM3.
+pub static ECDSA_SM2P256_SM3: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
+    public_key_alg_id: alg_id::ECDSA_SM2P256,
+    signature_alg_id: alg_id::ECDSA_SM3,
+    verification_alg: &signature::ECDSA_SM2P256_SM3_ASN1,
+};
+
 /// RSA PKCS#1 1.5 signatures using SHA-256 for keys of 2048-8192 bits.
 #[cfg(feature = "alloc")]
 pub static RSA_PKCS1_2048_8192_SHA256: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
@@ -158,6 +165,7 @@ mod tests {
         // Reasonable algorithms.
         super::ECDSA_P256_SHA256,
         super::ECDSA_P384_SHA384,
+        super::ECDSA_SM2P256_SM3,
         super::ED25519,
         #[cfg(feature = "alloc")]
         super::RSA_PKCS1_2048_8192_SHA256,
