@@ -542,6 +542,30 @@ fn test_ecdsa_prime256v1_sha256_spki_inside_spki() {
     );
 }
 
+#[test]
+fn print_asn1() {
+    assert_eq!(
+        alg_id::ECDSA_P256.as_ref(),
+        &[
+            6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206, 61, 3, 1, 7
+        ]
+    );
+    assert_eq!(
+        alg_id::ECDSA_SHA256.as_ref(),
+        &[6, 8, 42, 134, 72, 206, 61, 4, 3, 2]
+    );
+    assert_eq!(
+        crate::ring_algs::ECDSA_SM3.as_ref(),
+        &[6, 8, 42, 129, 28, 207, 85, 1, 131, 117]
+    );
+    assert_eq!(
+        crate::ring_algs::ECDSA_SM2P256.as_ref(),
+        &[
+            6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45
+        ]
+    );
+}
+
 #[cfg(all(feature = "aws-lc-rs-unstable", not(feature = "aws-lc-rs-fips")))]
 mod aws_lc_rs_unstable {
     use pki_types::CertificateDer;

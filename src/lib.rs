@@ -104,7 +104,8 @@ pub use crl::{OwnedCertRevocationList, OwnedRevokedCert};
 /// Signature verification algorithm implementations using the *ring* crypto library.
 pub mod ring {
     pub use super::ring_algs::{
-        ECDSA_P256_SHA256, ECDSA_P256_SHA384, ECDSA_P384_SHA256, ECDSA_P384_SHA384, ED25519,
+        ECDSA_P256_SHA256, ECDSA_P256_SHA384, ECDSA_P384_SHA256, ECDSA_P384_SHA384,
+        ECDSA_SM2P256_SM3, ED25519,
     };
 
     #[cfg(feature = "alloc")]
@@ -146,6 +147,8 @@ pub static ALL_VERIFICATION_ALGS: &[&dyn pki_types::SignatureVerificationAlgorit
     ring::ECDSA_P384_SHA256,
     #[cfg(feature = "ring")]
     ring::ECDSA_P384_SHA384,
+    #[cfg(feature = "ring")]
+    ring::ECDSA_SM2P256_SM3,
     #[cfg(feature = "ring")]
     ring::ED25519,
     #[cfg(all(feature = "ring", feature = "alloc"))]

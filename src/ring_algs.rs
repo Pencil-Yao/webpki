@@ -72,6 +72,13 @@ pub static ECDSA_P384_SHA384: &dyn SignatureVerificationAlgorithm = &RingAlgorit
     verification_alg: &signature::ECDSA_P384_SHA384_ASN1,
 };
 
+/// ECDSA signatures using the SM2-P-256 curve and SM3.
+pub static ECDSA_SM2P256_SM3: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
+    public_key_alg_id: ECDSA_SM2P256,
+    signature_alg_id: ECDSA_SM3,
+    verification_alg: &signature::ECDSA_SM2P256_SM3_ASN1,
+};
+
 /// RSA PKCS#1 1.5 signatures using SHA-256 for keys of 2048-8192 bits.
 #[cfg(feature = "alloc")]
 pub static RSA_PKCS1_2048_8192_SHA256: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
@@ -210,6 +217,14 @@ pub static ED25519: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
     verification_alg: &signature::ED25519,
 };
 
+/// AlgorithmIdentifier for `id-ecPublicKey` with named curve `sm2p256`.
+const ECDSA_SM2P256: AlgorithmIdentifier =
+    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm2p256.der"));
+
+/// AlgorithmIdentifier for `ecdsa-with-SM3`.
+const ECDSA_SM3: AlgorithmIdentifier =
+    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm3.der"));
+
 #[cfg(test)]
 #[path = "."]
 mod tests {
@@ -239,6 +254,7 @@ mod tests {
         // Algorithms deprecated because they are nonsensical combinations.
         super::ECDSA_P256_SHA384, // Truncates digest.
         super::ECDSA_P384_SHA256, // Digest is unnecessarily short.
+        super::ECDSA_SM2P256_SM3,
     ];
 
     const OK_IF_POINT_COMPRESSION_SUPPORTED: Result<(), Error> =

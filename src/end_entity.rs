@@ -167,6 +167,11 @@ impl EndEntityCert<'_> {
             untrusted::Input::from(signature),
         )
     }
+
+    /// get public key
+    pub fn get_public_key(&self) -> Result<&[u8], Error> {
+        signed_data::output_pubkey(&mut untrusted::Reader::new(self.inner.spki))
+    }
 }
 
 impl<'a> Deref for EndEntityCert<'a> {

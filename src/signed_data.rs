@@ -267,3 +267,9 @@ impl<'a> FromDer<'a> for SubjectPublicKeyInfo<'a> {
 
     const TYPE_ID: DerTypeId = DerTypeId::SubjectPublicKeyInfo;
 }
+
+pub(crate) fn output_pubkey<'a>(input: &mut untrusted::Reader<'a>) -> Result<&'a [u8], Error> {
+    Ok(SubjectPublicKeyInfo::from_der(input)?
+        .key_value
+        .as_slice_less_safe())
+}
