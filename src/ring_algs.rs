@@ -74,8 +74,8 @@ pub static ECDSA_P384_SHA384: &dyn SignatureVerificationAlgorithm = &RingAlgorit
 
 /// ECDSA signatures using the SM2-P-256 curve and SM3.
 pub static ECDSA_SM2P256_SM3: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
-    public_key_alg_id: ECDSA_SM2P256,
-    signature_alg_id: ECDSA_SM3,
+    public_key_alg_id: alg_id::ECDSA_SM2P256,
+    signature_alg_id: alg_id::ECDSA_SM3,
     verification_alg: &signature::ECDSA_SM2P256_SM3_ASN1,
 };
 
@@ -216,14 +216,6 @@ pub static ED25519: &dyn SignatureVerificationAlgorithm = &RingAlgorithm {
     signature_alg_id: alg_id::ED25519,
     verification_alg: &signature::ED25519,
 };
-
-/// AlgorithmIdentifier for `id-ecPublicKey` with named curve `sm2p256`.
-const ECDSA_SM2P256: AlgorithmIdentifier =
-    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm2p256.der"));
-
-/// AlgorithmIdentifier for `ecdsa-with-SM3`.
-const ECDSA_SM3: AlgorithmIdentifier =
-    AlgorithmIdentifier::from_slice(include_bytes!("data/alg-ecdsa-sm3.der"));
 
 #[cfg(test)]
 #[path = "."]

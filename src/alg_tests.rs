@@ -555,11 +555,11 @@ fn print_asn1() {
         &[6, 8, 42, 134, 72, 206, 61, 4, 3, 2]
     );
     assert_eq!(
-        crate::ring_algs::ECDSA_SM3.as_ref(),
+        alg_id::ECDSA_SM3.as_ref(),
         &[6, 8, 42, 129, 28, 207, 85, 1, 131, 117]
     );
     assert_eq!(
-        crate::ring_algs::ECDSA_SM2P256.as_ref(),
+        alg_id::ECDSA_SM2P256.as_ref(),
         &[
             6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45
         ]
